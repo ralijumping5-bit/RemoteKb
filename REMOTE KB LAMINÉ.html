@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REMOTE CONTROL KB LAMINÉ PRO</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(180deg,#0b1220,#020617);
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+color:white;
+}
+
+.panel{
+width:360px;
+background:#111827;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 20px 60px rgba(0,0,0,0.8);
+}
+
+.header{
+background:linear-gradient(90deg,#7c3aed,#9333ea);
+padding:20px;
+text-align:center;
+}
+
+.header h1{
+margin:0;
+font-size:20px;
+}
+
+.content{
+padding:20px;
+text-align:center;
+}
+
+.status-text{
+opacity:0.7;
+font-size:14px;
+}
+
+.status{
+display:inline-block;
+padding:8px 20px;
+border-radius:20px;
+margin-top:10px;
+font-weight:bold;
+letter-spacing:2px;
+background:#16a34a;
+box-shadow:0 0 10px #16a34a;
+}
+
+.time{
+font-size:12px;
+opacity:0.6;
+margin-top:6px;
+}
+
+/* dice */
+
+.scene{
+width:90px;
+height:90px;
+margin:25px auto;
+perspective:700px;
+}
+
+.dice{
+width:100%;
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+}
+
+.face{
+position:absolute;
+width:90px;
+height:90px;
+background:white;
+border-radius:12px;
+border:2px solid #ddd;
+}
+
+.front{transform:rotateY(0deg) translateZ(45px);}
+.back{transform:rotateY(180deg) translateZ(45px);}
+.right{transform:rotateY(90deg) translateZ(45px);}
+.left{transform:rotateY(-90deg) translateZ(45px);}
+.top{transform:rotateX(90deg) translateZ(45px);}
+.bottom{transform:rotateX(-90deg) translateZ(45px);}
+
+.dot{
+width:14px;
+height:14px;
+background:black;
+border-radius:50%;
+position:absolute;
+}
+
+.center{top:38px;left:38px;}
+.tl{top:10px;left:10px;}
+.tr{top:10px;right:10px;}
+.bl{bottom:10px;left:10px;}
+.br{bottom:10px;right:10px;}
+.ml{top:38px;left:10px;}
+.mr{top:38px;right:10px;}
+
+.spin{
+animation:spin 3s ease-in-out;
+}
+
+@keyframes spin{
+0%{transform:rotateX(0) rotateY(0)}
+50%{transform:rotateX(720deg) rotateY(720deg)}
+100%{transform:rotateX(1080deg) rotateY(1080deg)}
+}
+
+/* loading bar */
+
+.loading{
+height:6px;
+background:#1f2937;
+border-radius:10px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#22c55e;
+}
+
+/* buttons */
+
+.mode{
+margin-top:20px;
+font-weight:bold;
+}
+
+.buttons{
+margin-top:10px;
+display:flex;
+justify-content:center;
+gap:12px;
+}
+
+button{
+border:none;
+padding:10px 22px;
+border-radius:6px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.small{
+background:#dc2626;
+box-shadow:0 0 10px #dc2626;
+}
+
+.big{
+background:#16a34a;
+box-shadow:0 0 10px #16a34a;
+}
+
+.result{
+margin-top:12px;
+font-size:14px;
+color:#22c55e;
+}
+
+/* user stats */
+
+.stats{
+margin-top:18px;
+font-size:13px;
+opacity:0.85;
+line-height:22px;
+}
+
+.footer{
+font-size:12px;
+opacity:0.6;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+<div class="header">
+<h1>🎮 REMOTE CONTROL KB LAMINÉ PRO</h1>
+</div>
+
+<div class="content">
+
+<div class="status-text">Status Saat Ini</div>
+<div class="status" id="status">BIG</div>
+<div class="time" id="time">-</div>
+
+<div class="scene">
+<div class="dice" id="dice">
+
+<div class="face front"><div class="dot center"></div></div>
+
+<div class="face back">
+<div class="dot tl"></div><div class="dot tr"></div>
+<div class="dot bl"></div><div class="dot br"></div>
+<div class="dot center"></div>
+</div>
+
+<div class="face right">
+<div class="dot tl"></div><div class="dot tr"></div>
+<div class="dot bl"></div><div class="dot br"></div>
+</div>
+
+<div class="face left">
+<div class="dot tl"></div><div class="dot tr"></div>
+<div class="dot center"></div>
+<div class="dot bl"></div><div class="dot br"></div>
+</div>
+
+<div class="face top">
+<div class="dot tl"></div><div class="dot br"></div>
+</div>
+
+<div class="face bottom">
+<div class="dot tl"></div><div class="dot ml"></div><div class="dot bl"></div>
+</div>
+
+</div>
+</div>
+
+<div class="loading">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="mode">Pilih Mode</div>
+
+<div class="buttons">
+<button class="small" onclick="pilih('SMALL')">SMALL</button>
+<button class="big" onclick="pilih('BIG')">BIG</button>
+</div>
+
+<div class="result" id="result"></div>
+
+<div class="stats">
+👥 Total User : <b>200+</b><br>
+🟢 Online : <b id="online">150</b>
+</div>
+
+<div class="footer">
+Server ini mengontrol userscript KB.<br>
+Setiap perubahan akan otomatis diterapkan ke browser pengguna.
+</div>
+
+</div>
+</div>
+
+<script>
+
+let status=document.getElementById("status");
+let time=document.getElementById("time");
+
+let saved=localStorage.getItem("kb_mode");
+if(saved){
+status.innerHTML=saved;
+}
+
+function pilih(mode){
+
+let dice=document.getElementById("dice");
+let bar=document.getElementById("bar");
+let result=document.getElementById("result");
+
+dice.classList.remove("spin");
+void dice.offsetWidth;
+dice.classList.add("spin");
+
+result.innerHTML="Memproses pilihan...";
+
+bar.style.width="0%";
+
+let progress=0;
+
+let loading=setInterval(()=>{
+progress+=3.3;
+bar.style.width=progress+"%";
+
+if(progress>=100){
+clearInterval(loading);
+}
+},100);
+
+setTimeout(()=>{
+
+status.innerHTML=mode;
+
+if(mode=="SMALL"){
+status.style.background="#dc2626";
+status.style.boxShadow="0 0 10px #dc2626";
+}else{
+status.style.background="#16a34a";
+status.style.boxShadow="0 0 10px #16a34a";
+}
+
+let now=new Date().toLocaleString();
+
+time.innerHTML="Terakhir diubah: "+now;
+
+result.innerHTML="Anda menekan tombol "+mode;
+
+localStorage.setItem("kb_mode",mode);
+
+},3000);
+
+}
+
+/* gimmick online users */
+
+function updateOnline(){
+
+let online=Math.floor(Math.random()*(200-110)+110);
+
+document.getElementById("online").innerText=online;
+
+}
+
+setInterval(updateOnline,4000);
+
+</script>
+
+</body>
+</html>
